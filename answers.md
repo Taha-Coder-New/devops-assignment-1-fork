@@ -196,3 +196,22 @@ The systemctl start command starts the service immediately in the current sessio
 
 
 
+
+
+### Task 2
+Commands:
+```bash
+export APP_ENV=staging
+echo $APP_ENV
+printenv APP_ENV
+
+
+
+Output:
+
+staging
+staging
+
+Explanation:
+When I opened a new terminal, the variable APP_ENV did not exist there because export only creates the variable for the current shell session and its child processes. To make a variable permanent, I would edit the ~/.bashrc file.
+
