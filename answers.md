@@ -122,3 +122,50 @@ git branch -M main
 git push -u origin main
 git remote -v
 git log --oneline
+
+
+
+
+
+## Part 4: Branching, merge conflicts and pull requests
+
+### Task 1
+Commands:
+```bash
+git checkout -b add-notes
+echo "Note 1" > notes.md
+git add notes.md
+git commit -m "Add notes.md"
+echo "Note 2" >> notes.md
+git add notes.md
+git commit -m "Update notes.md"
+git checkout main
+git merge add-notes
+git branch -d add-notes
+git log --oneline --graph
+
+
+
+
+
+
+
+
+### Task 2
+Commands:
+```bash
+cat > greeting.txt << 'EOF'
+Hello from A
+Hello from B
+EOF
+git add greeting.txt
+git commit -m "Resolve conflict by keeping both greetings"
+
+
+
+
+
+
+
+### Task 4
+Link (https://github.com/yaseenizhar/devops-assignment-1/issues/1)
