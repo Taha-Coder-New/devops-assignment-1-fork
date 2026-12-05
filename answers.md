@@ -1,3 +1,31 @@
+# ASSIGNMENT : 1
+
+## DEVOPS
+
+---
+
+**Submitted By:**  
+Muhammad Yaseen Izhar
+
+**Student ID:**  
+66153
+
+**Program:**  
+DevOps
+
+**Submitted To:**  
+MUHAMMAD OWAIS HASSAN
+
+**GitHub Repository:**  
+https://github.com/yaseenizhar/devops-assignment-1
+
+**Partner's Name:**  
+Muhammad Taha Khan
+
+**Date of Submission:**  
+5 December 2026
+
+
 ## Part 1: DevOps concepts
 
 ### Task 1: Problems in setup and DevOps fixes
