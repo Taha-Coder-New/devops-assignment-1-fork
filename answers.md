@@ -340,3 +340,83 @@ Output:linux/
 └── report.txt
 
 
+
+
+
+
+
+### Task 3
+Script `scripts/site_check.sh`:
+```bash
+#!/bin/bash
+CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+if [ "$CODE" = "200" ]; then
+    echo "OK"
+    exit 0
+else
+    echo "FAIL ($CODE)"
+    exit 1
+fi
+
+
+# Case 1: Apache running
+$ ./scripts/site_check.sh
+OK
+$ echo $?
+0
+
+# Case 2: Apache stopped
+$ sudo systemctl stop apache2
+$ ./scripts/site_check.sh
+FAIL (000)
+$ echo $?
+1
+
+
+
+
+
+
+
+
+
+
+
+### Task 4
+Commands:
+```bash
+crontab -e
+# (Added the following line)
+*/2 * * * * /home/yaseen/devops-assignment-1/scripts/site_check.sh >> /home/yaseen/assignment/cron.log 2>&1
+
+crontab -l
+tail -n 20 ~/assignment/cron.log
+
+
+
+Output:
+
+yaseen@Yaseen-Izhar:~/devops-assignment-1$ crontab -l
+
+# Edit this file to introduce tasks to be run by cron.
+#
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task.
+#
+# To define the time, you can provide values for:
+# minute (m), hour (h), day of month (dom),
+# month (mon), and day of week (dow).
+#
+# m h dom mon dow command
+
+*/2 * * * * /home/yaseen/devops-assignment-1/scripts/site_check.sh >> /home/yaseen/assignment/cron.log 2 >&1
+
+
+Log Output:
+yaseen@Yaseen-Izhar:~/devops-assignment-1$ tail -n 20 ~/assignment/cron.log
+
+FAIL (000)
+FAIL (000)
+FAIL (000)
+OK
