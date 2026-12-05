@@ -92,3 +92,33 @@ kill 9183
 sleep 600 &
 kill -9 9208
 ps -ef | grep sleep
+
+
+
+
+
+
+## Part 3: Git and GitHub
+
+### Task 3
+Commands:
+```bash
+echo "DevOps Assignment 1" >> README.md
+git status
+git add README.md
+git status
+git commit -m "Update README for Part 3 Task 3"
+
+
+
+
+
+
+### Task 4
+Commands:
+```bash
+git remote add origin git@github.com:yaseenizhar/devops-assignment-1.git
+git branch -M main
+git push -u origin main
+git remote -v
+git log --oneline
