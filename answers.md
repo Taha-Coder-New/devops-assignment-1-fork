@@ -245,3 +245,98 @@ Screenshot
 \\wsl.localhost\Ubuntu\home\yaseen\devops-assignment-1\screenshots\p5t3.PNG
 
 
+
+
+
+
+
+### Task 1
+Script `scripts/sys_report.sh`:
+```bash
+#!/bin/bash
+HOSTNAME=$(hostname)
+DATE=$(date +%Y-%m-%d)
+USER=$(whoami)
+echo "Hostname: $HOSTNAME"
+echo "Date: $DATE"
+echo "Current user: $USER"
+echo "Disk usage of /:"
+df -h /
+
+
+Commands:
+```bash
+chmod +x scripts/sys_report.sh
+./scripts/sys_report.sh
+
+
+
+Output:
+
+========================================
+          SYSTEM INFORMATION
+========================================
+
+Hostname       : Yaseen-Izhar
+Date           : 2026-12-05
+Current User   : yaseen
+
+----------------------------------------
+           DISK USAGE OF /
+----------------------------------------
+
+Filesystem     Size    Used    Avail   Use%   Mounted on
+/dev/sdd       1007G   1.6G    955G    1%     /
+
+========================================
+
+
+
+
+
+
+
+### Task 2
+Script `scripts/backup_linux.sh`:
+```bash
+#!/bin/bash
+SRC="$HOME/assignment/linux"
+DEST="$HOME/assignment/backups"
+TIMESTAMP=$(date +%Y-%m-%d-%H%M)
+
+mkdir -p "$DEST"
+
+if [ ! -d "$SRC" ]; then
+    echo "Error: Source folder $SRC does not exist." >&2
+    exit 1
+fi
+
+tar -czf "$DEST/linux-$TIMESTAMP.tar.gz" -C "$(dirname "$SRC")" "$(basename "$SRC")"
+echo "Backup created: $DEST/linux-$TIMESTAMP.tar.gz"
+
+Commands:
+# Normal run:
+$ ./scripts/backup_linux.sh
+Backup created: /home/yaseen/assignment/backups/linux-2026-12-05-2111.tar.gz
+$ echo $?
+0
+
+# Error run:
+$ mv ~/assignment/linux ~/assignment/linux_renamed
+$ ./scripts/backup_linux.sh
+Error: Source folder /home/yaseen/assignment/linux does not exist.
+$ echo $?
+1
+
+# Archive check:
+$ tar -tzf ~/assignment/backups/linux-*.tar.gz | head
+
+Output:linux/
+├── run.sh
+├── server.log
+├── data/
+│   ├── archive/
+│   └── reports/
+└── report.txt
+
+
