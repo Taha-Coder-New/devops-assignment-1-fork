@@ -50,3 +50,45 @@ ls -R ~/assignment/linux
 
 
 E,O,F
+
+
+
+
+
+
+
+### Task 2
+Commands:
+```bash
+cd ~/assignment/linux
+touch report.txt run.sh
+chmod 640 report.txt
+chmod 754 run.sh
+ls -l
+
+
+
+
+
+
+### Task 3
+Commands:
+```bash
+printf 'INFO start\nERROR disk full\nINFO user login\nWARN slow response\nERROR timeout\nINFO user logout\nERROR disk full\nINFO backup done\nWARN memory high\nERROR timeout\nINFO restart\nERROR disk full\n' > server.log
+grep -c ERROR server.log
+grep -c WARN server.log
+grep ERROR server.log | grep disk
+
+
+
+
+
+### Task 4
+Commands:
+```bash
+sleep 600 &
+ps -ef | grep sleep
+kill 9183
+sleep 600 &
+kill -9 9208
+ps -ef | grep sleep
