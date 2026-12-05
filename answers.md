@@ -215,3 +215,33 @@ staging
 Explanation:
 When I opened a new terminal, the variable APP_ENV did not exist there because export only creates the variable for the current shell session and its child processes. To make a variable permanent, I would edit the ~/.bashrc file.
 
+
+
+
+
+
+
+
+### Task 3
+Commands:
+```bash
+sudo apt install --reinstall -y openssh-server
+sudo systemctl start ssh.socket
+ssh localhost
+ssh-copy-id localhost
+scp hello-from-yaseen.txt localhost:~/
+cat ~/.ssh/authorized_keys
+
+
+Output:
+
+
+Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 6.18.58.1-microsoft-standard-WSL2 x86_64)                                                                                                                                                               * Documentation:  https://docs.ubuntu.com                                                                               * Management:     https://landscape.canonical.com                                                                       * Support:        https://ubuntu.com/pro                                                                                                                                                                                                        System information as of Sat Dec  5 16:32:17 PKT 2026                                                                                                                                                                                            System load:  0.15                Processes:             38                                                             Usage of /:   0.2% of 1006.85GB   Users logged in:       1                                                              Memory usage: 13%                 IPv4 address for eth0: 172.24.152.75                                                  Swap usage:   0%                                                                                                                                                                                                                                => /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2 is using 100.0%                                                of 96MB                                                                                                                                                                                                                                     * Canonical Workshop gives developers fast, composable, reproducible, and                                                 secure developer environments that are perfect for agentic workflows.                                                                                                                                                                           https://ubuntu.com/workshop                                                                                          Last login: Sat Dec  5 16:29:11 2026 from 127.0.0.1           
+
+Explanation:
+The private key (id_ed25519) must stay private on my machine. If it is shared, anyone could impersonate me and gain unauthorized access. The public key is the one we share.
+
+Screenshot
+\\wsl.localhost\Ubuntu\home\yaseen\devops-assignment-1\screenshots\p5t3.PNG
+
+
