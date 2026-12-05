@@ -169,3 +169,30 @@ git commit -m "Resolve conflict by keeping both greetings"
 
 ### Task 4
 Link (https://github.com/yaseenizhar/devops-assignment-1/issues/1)
+
+
+
+## Part 5: Services, environment variables and SSH
+
+### Task 1
+Commands:
+```bash
+sudo apt install -y apache2
+sudo systemctl status apache2
+sudo systemctl stop apache2
+sudo systemctl status apache2
+sudo systemctl start apache2
+sudo systemctl enable apache2
+systemctl is-enabled apache2
+sudo journalctl -u apache2 --since today
+
+
+
+Output:
+\\wsl.localhost\Ubuntu\home\yaseen\devops-assignment-1\screenshots\p5t1.PNG
+
+Explanation:
+The systemctl start command starts the service immediately in the current session. The systemctl enable command configures the service to start automatically at system boot, but it does not start it right away.
+
+
+
